@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17452f">
+  <title>Posada Perrona 2026</title>
+  <style>
+    :root {
+      --green:#17452f; --green2:#23633f; --red:#a92332; --gold:#d9b66f;
+      --cream:#fbf5e9; --ink:#24352b; --white:#fffdf8;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:Arial,sans-serif; color:var(--ink);
+      background:var(--cream);
+    }
+    header {
+      color:white; text-align:center; padding:30px 18px 26px;
+      background:
+        radial-gradient(circle at 12% 10%, #ffffff2b 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 25%, #ffffff26 0 2px, transparent 3px),
+        linear-gradient(145deg,#103b29,#1e5b39 60%,#123824);
+      border-bottom:7px solid var(--gold);
+    }
+    .eyebrow { color:#f4d99e; letter-spacing:3px; font-size:12px; font-weight:bold; }
+    h1 { margin:10px 0 8px; font-family:Georgia,serif; font-size:clamp(34px,8vw,58px); color:#fff5df; }
+    header p { margin:0 auto; max-width:520px; line-height:1.5; color:#f5ead7; }
+    .ornament { font-size:25px; letter-spacing:8px; margin-bottom:12px; }
+    main { width:min(940px,100% - 28px); margin:24px auto 50px; }
+    .intro { text-align:center; margin:22px 0; }
+    .intro h2 { color:var(--green); font-family:Georgia,serif; font-size:clamp(23px,5vw,32px); margin:0 0 8px; }
+    .intro p { margin:0; color:#657268; }
+    .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    button {
+      border:0; border-radius:15px; padding:16px 14px; font-weight:bold; font-size:16px;
+      cursor:pointer; box-shadow:0 5px 14px #172d201c; transition:transform .15s, opacity .15s;
+    }
+    button:active { transform:scale(.98); }
+    button:disabled { opacity:.55; cursor:wait; }
+    .primary { background:var(--red); color:white; }
+    .secondary { background:var(--green); color:white; }
+    .gold { background:var(--gold); color:#382b16; }
+    .wide { grid-column:1/-1; }
+    .camera-wrap {
+      display:none; background:#102719; border:4px solid var(--gold); border-radius:18px;
+      overflow:hidden; margin:18px 0 12px; position:relative;
+    }
+    video#camera { display:block; width:100%; max-height:65vh; object-fit:cover; }
+    .camera-controls { display:flex; gap:10px; padding:12px; background:#102719; }
+    .camera-controls button { flex:1; }
+    .preview-area { display:none; margin:18px 0; padding:14px; background:white; border:1px solid #e8dcc7; border-radius:16px; }
+    .preview-area img,.preview-area video { max-width:100%; max-height:340px; display:block; margin:auto; border-radius:10px; }
+    .status { min-height:24px; text-align:center; margin:14px 0; color:var(--green); font-weight:bold; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:36px 0 14px; }
+    .section-head h2 { margin:0; color:var(--green); font: bold 26px Georgia,serif; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:10px; }
+    .tile { aspect-ratio:1; overflow:hidden; border-radius:12px; background:#e9dfce; position:relative; }
+    .tile img { width:100%; height:100%; object-fit:cover; display:block; }
+    .tile a { display:block; width:100%; height:100%; }
+    .tile .video-tag { position:absolute; left:8px; bottom:8px; color:white; background:#0009; padding:5px 8px; border-radius:20px; font-size:12px; }
+    .empty { grid-column:1/-1; text-align:center; padding:28px 14px; color:#6d786f; background:#fffdf8; border-radius:14px; }
+    footer { text-align:center; padding:22px; color:#e8d9bd; background:var(--green); font-size:14px; }
+    .note { font-size:12px; line-height:1.45; color:#707b72; text-align:center; margin:12px 0 0; }
+    @media(max-width:520px) { .actions { grid-template-columns:1fr; } .wide { grid-column:auto; } .section-head { align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="ornament">🔴 🟡 🟢</div>
+    <div class="eyebrow">FIESTA • AMIGOS • RECUERDOS</div>
+    <h1>Posada Perrona</h1>
+    <p>¡Que comience la fiesta! Comparte las fotos y videos de esta noche para armar nuestro álbum.</p>
+    <div class="eyebrow" style="margin-top:13px">2026</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>📸 ¡Sube tus mejores momentos!</h2>
+      <p>Toma una foto o selecciona recuerdos de tu celular.</p>
+    </section>
+
+    <section class="actions">
+      <button class="primary" id="openCamera">📷 Tomar fotografía</button>
+      <button class="secondary" id="chooseFiles">🎞️ Subir fotos y videos</button>
+      <input id="nativeCamera" type="file" accept="image/*" capture="environment" hidden>
+      <input id="filePicker" type="file" accept="image/*,video/*" multiple hidden>
+    </section>
+
+
+    <section class="preview-area" id="previewArea">
+      <strong id="previewTitle">Archivos seleccionados</strong>
+      <div id="previewContent" style="margin-top:12px"></div>
+      <div class="actions" style="margin-top:14px">
+        <button class="primary" id="sendFiles">☁️ Enviar a la posada</button>
+        <button class="gold" id="cancelFiles">Cancelar</button>
+      </div>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <section>
+      <div class="section-head">
+        <h2>🎄 Galería de recuerdos</h2>
+        <button class="gold" id="refreshGallery" style="padding:10px 13px;font-size:13px">Actualizar</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <div class="empty">Cargando recuerdos...</div>
+      </div>
+      <p class="note">Al compartir un archivo, cualquier persona que tenga su enlace podrá verlo. Comparte únicamente contenido que estés de acuerdo en mostrar a los invitados.</p>
+    </section>
+  </main>
+
+  <footer>🎅 ¡Gracias por hacer esta Posada Perrona inolvidable! 🎁</footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let selectedFiles = [];
+    const API = 'https://script.google.com/macros/s/AKfycbxdLlXuv0IL5Vm3zCMbnO8u73BOf9KukpoXKf8Obk74J6c2XcKCijWqni7QVwNDCu8X/exec';
+    async function request(url, options) {
+      const response = await fetch(url, {credentials:'omit', redirect:'follow', ...options});
+      if (!response.ok) throw new Error('Error HTTP ' + response.status);
+      const result = await response.json();
+      if (!result.success) throw new Error(result.error || 'Error del servidor');
+      return result;
+    }
+
+    function setStatus(message, isError=false) {
+      $('status').textContent = message;
+      $('status').style.color = isError ? '#a92332' : '#17452f';
+    }
+
+    function showFiles(files) {
+      selectedFiles = Array.from(files || []);
+      if (!selectedFiles.length) return;
+      $('previewContent').innerHTML = '';
+      $('previewTitle').textContent = selectedFiles.length + ' archivo(s) seleccionado(s)';
+      selectedFiles.forEach(file => {
+        const line = document.createElement('div');
+        line.style.cssText = 'padding:7px 0;border-bottom:1px solid #eee;font-size:14px';
+        line.textContent = (file.type.startsWith('video/') ? '🎥 ' : '🖼️ ') + file.name +
+          ' · ' + (file.size/1024/1024).toFixed(1) + ' MB';
+        $('previewContent').appendChild(line);
+      });
+      $('previewArea').style.display = 'block';
+      setStatus('Revisa tu selección y presiona “Enviar a la posada”.');
+    }
+
+    $('openCamera').onclick = () => $('nativeCamera').click();
+    $('nativeCamera').onchange = e => { if (e.target.files.length) showFiles(e.target.files); e.target.value = ''; };
+    $('chooseFiles').onclick = () => $('filePicker').click();
+    $('filePicker').onchange = e => { if (e.target.files.length) showFiles(e.target.files); e.target.value = ''; };
+
+    $('cancelFiles').onclick = () => {
+      selectedFiles = [];
+      $('previewArea').style.display = 'none';
+      setStatus('');
+    };
+
+    function readAsDataURL(file) {
+      return new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('No se pudo leer ' + file.name));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadOne(file) {
+      const dataUrl = await readAsDataURL(file);
+      const result = await request(API, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:JSON.stringify({action:'upload', name:file.name, mimeType:file.type, dataUrl})
+      });
+      return result.file;
+    }
+
+    $('sendFiles').onclick = async () => {
+      if (!selectedFiles.length) return;
+      const button = $('sendFiles');
+      button.disabled = true;
+      $('cancelFiles').disabled = true;
+      $('openCamera').disabled = $('chooseFiles').disabled = true;
+      let success = 0;
+      const errors = [];
+      for (const file of selectedFiles) {
+        try {
+          if (file.size > 18*1024*1024) throw new Error(file.name + ' supera 18 MB.');
+          await uploadOne(file);
+          success++;
+          setStatus('Enviando archivos: ' + success + ' de ' + selectedFiles.length + '...');
+        } catch (err) {
+          errors.push(err.message);
+        }
+      }
+      selectedFiles = [];
+      $('previewArea').style.display = 'none';
+      button.disabled = false;
+      $('cancelFiles').disabled = false;
+      $('openCamera').disabled = $('chooseFiles').disabled = false;
+      if (errors.length) setStatus(success + ' enviado(s). ' + errors.join(' '), true);
+      else setStatus('¡Listo! ' + success + ' archivo(s) se guardaron en el álbum. 🎉');
+      loadGallery();
+    };
+
+    function loadGallery() {
+      $('gallery').innerHTML = '<div class="empty">Cargando recuerdos...</div>';
+      request(API + '?action=gallery&_=' + Date.now()).then(({items}) => {
+          $('gallery').innerHTML = '';
+          if (!items || !items.length) {
+            $('gallery').innerHTML = '<div class="empty">Todavía no hay fotos. ¡Sé el primero en compartir una! 🎄</div>';
+            return;
+          }
+          items.forEach(item => {
+            const tile = document.createElement('div');
+            tile.className = 'tile';
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            if (item.kind === 'image') {
+              const img = document.createElement('img');
+              img.src = item.thumbnail;
+              img.alt = item.name;
+              img.loading = 'lazy';
+              link.appendChild(img);
+            } else {
+              const img = document.createElement('img');
+              img.src = item.thumbnail;
+              img.alt = 'Video: ' + item.name;
+              img.loading = 'lazy';
+              link.appendChild(img);
+              const tag = document.createElement('span');
+              tag.className = 'video-tag';
+              tag.textContent = '▶ VIDEO';
+              link.appendChild(tag);
+            }
+            tile.appendChild(link);
+            $('gallery').appendChild(tile);
+          });
+        })
+        .catch(err => {
+          $('gallery').textContent = 'No se pudo cargar la galería. ' + err.message;
+        });
+    }
+
+    $('refreshGallery').onclick = loadGallery;
+    loadGallery();
+  </script>
+</body>
+</html>
