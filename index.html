@@ -64,7 +64,7 @@
     footer { text-align:center; padding:22px; color:#e8d9bd; background:var(--green); font-size:14px; }
     .note { font-size:12px; line-height:1.45; color:#707b72; text-align:center; margin:12px 0 0; }
     @media(max-width:520px) { .actions { grid-template-columns:1fr; } .wide { grid-column:auto; } .section-head { align-items:flex-start; } }
-  </style>
+  [hidden]{display:none!important} .login-card{max-width:440px;margin:30px auto;padding:24px;background:var(--white);border:2px solid var(--gold);border-radius:18px;text-align:center} .login-card input{width:100%;padding:14px;font-size:16px;border:1px solid #aaa;border-radius:10px;margin:12px 0} .login-card button{width:100%} </style>
 </head>
 <body>
   <header>
@@ -75,7 +75,7 @@
     <div class="eyebrow" style="margin-top:13px">2026</div>
   </header>
 
-  <main>
+  <section id="loginPanel" class="login-card"><h2>🎄 Bienvenidos a la posada</h2><p>Introduce la contraseña de invitados.</p><form id="loginForm"><label for="password">Contraseña de acceso</label><input id="password" type="password" required autocomplete="current-password"><button id="loginButton" class="primary" type="submit">Entrar a la posada</button></form><p id="loginStatus" role="status" aria-live="polite"></p></section><main id="privateMain" hidden><button id="logout" class="gold" type="button">Cerrar sesión</button>
     <section class="intro">
       <h2>📸 ¡Sube tus mejores momentos!</h2>
       <p>Toma una foto o selecciona recuerdos de tu celular.</p>
@@ -117,12 +117,31 @@
   <script>
     const $ = id => document.getElementById(id);
     let selectedFiles = [];
+    let token = '';
+    try { token = sessionStorage.getItem('posadaToken') || ''; } catch(e) {}
+    function lockPage(message='') {
+      token=''; try {sessionStorage.removeItem('posadaToken');} catch(e) {}
+      $('privateMain').hidden=true; $('loginPanel').hidden=false;
+      $('gallery').textContent=''; selectedFiles=[]; $('previewArea').style.display='none';
+      $('loginStatus').textContent=message;
+    }
+    function unlockPage(){ $('privateMain').hidden=false; $('loginPanel').hidden=true; }
+    async function api(action, data={}) {
+      return request(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token,...data})});
+    }
+    $('loginForm').onsubmit=async e=>{
+      e.preventDefault(); $('loginButton').disabled=true; $('loginStatus').textContent='Verificando...';
+      try { const result=await api('login',{password:$('password').value}); token=result.token; if(!token) throw new Error('El servidor aún no tiene la versión segura.'); try {sessionStorage.setItem('posadaToken',token);}catch(e){} $('password').value=''; unlockPage(); loadGallery(); }
+      catch(err){$('loginStatus').textContent=err.message;}
+      finally{$('loginButton').disabled=false;}
+    };
+    $('logout').onclick=()=>lockPage('Sesión cerrada en este dispositivo.');
     const API = 'https://script.google.com/macros/s/AKfycbxdLlXuv0IL5Vm3zCMbnO8u73BOf9KukpoXKf8Obk74J6c2XcKCijWqni7QVwNDCu8X/exec';
     async function request(url, options) {
       const response = await fetch(url, {credentials:'omit', redirect:'follow', ...options});
       if (!response.ok) throw new Error('Error HTTP ' + response.status);
       const result = await response.json();
-      if (!result.success) throw new Error(result.error || 'Error del servidor');
+      if (!result.success) { if (/Sesión inválida o vencida/.test(result.error || '')) lockPage('Tu sesión venció. Ingresa de nuevo.'); throw new Error(result.error || 'Error del servidor'); }
       return result;
     }
 
@@ -172,7 +191,7 @@
       const result = await request(API, {
         method:'POST',
         headers:{'Content-Type':'text/plain;charset=UTF-8'},
-        body:JSON.stringify({action:'upload', name:file.name, mimeType:file.type, dataUrl})
+        body:JSON.stringify({action:'upload', token, name:file.name, mimeType:file.type, dataUrl})
       });
       return result.file;
     }
@@ -206,8 +225,12 @@
     };
 
     function loadGallery() {
+      if (!token) return;
+      const activeToken=token;
       $('gallery').innerHTML = '<div class="empty">Cargando recuerdos...</div>';
-      request(API + '?action=gallery&_=' + Date.now()).then(({items}) => {
+      api('gallery').then(({items}) => {
+          if(token !== activeToken) return;
+          unlockPage();
           $('gallery').innerHTML = '';
           if (!items || !items.length) {
             $('gallery').innerHTML = '<div class="empty">Todavía no hay fotos. ¡Sé el primero en compartir una! 🎄</div>';
@@ -242,12 +265,13 @@
           });
         })
         .catch(err => {
-          $('gallery').textContent = 'No se pudo cargar la galería. ' + err.message;
+          if(token === activeToken && $('privateMain').hidden) lockPage(err.message);
+          else if(token === activeToken) $('gallery').textContent = 'No se pudo cargar la galería. ' + err.message;
         });
     }
 
     $('refreshGallery').onclick = loadGallery;
-    loadGallery();
+    if(token) { $('loginStatus').textContent='Comprobando sesión...'; loadGallery(); }
   </script>
 </body>
 </html>
