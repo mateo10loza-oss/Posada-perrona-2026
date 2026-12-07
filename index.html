@@ -87,7 +87,9 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
 @media(max-width:520px){.pine{width:90px;opacity:.55}header{padding:75px 14px 35px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.snow{display:none}}
 </style>
-</head>
+<style>
+.gallery{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.tile{cursor:pointer}.tile button{width:100%;height:100%;padding:0;border-radius:0;box-shadow:none}.viewer{position:fixed;inset:0;z-index:100;background:#081b15f5;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}.viewer img{max-width:100%;max-height:65vh;object-fit:contain}.viewer nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.viewer a{color:#f4d99e;padding:12px}.viewer button{padding:10px 16px}.viewer p{margin:0;text-align:center;overflow-wrap:anywhere}progress{width:100%;accent-color:#17452f;height:18px}@media(max-width:520px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 <body>
   <header><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="snow" aria-hidden="true"><i style="left:0%;width:2px;height:2px;animation-duration:5s;animation-delay:-0s"></i><i style="left:37%;width:3px;height:3px;animation-duration:6s;animation-delay:-1s"></i><i style="left:74%;width:4px;height:4px;animation-duration:7s;animation-delay:-2s"></i><i style="left:11%;width:5px;height:5px;animation-duration:8s;animation-delay:-3s"></i><i style="left:48%;width:2px;height:2px;animation-duration:9s;animation-delay:-4s"></i><i style="left:85%;width:3px;height:3px;animation-duration:10s;animation-delay:-5s"></i><i style="left:22%;width:4px;height:4px;animation-duration:11s;animation-delay:-6s"></i><i style="left:59%;width:5px;height:5px;animation-duration:5s;animation-delay:-7s"></i><i style="left:96%;width:2px;height:2px;animation-duration:6s;animation-delay:-8s"></i><i style="left:33%;width:3px;height:3px;animation-duration:7s;animation-delay:-0s"></i><i style="left:70%;width:4px;height:4px;animation-duration:8s;animation-delay:-1s"></i><i style="left:7%;width:5px;height:5px;animation-duration:9s;animation-delay:-2s"></i><i style="left:44%;width:2px;height:2px;animation-duration:10s;animation-delay:-3s"></i><i style="left:81%;width:3px;height:3px;animation-duration:11s;animation-delay:-4s"></i><i style="left:18%;width:4px;height:4px;animation-duration:5s;animation-delay:-5s"></i><i style="left:55%;width:5px;height:5px;animation-duration:6s;animation-delay:-6s"></i><i style="left:92%;width:2px;height:2px;animation-duration:7s;animation-delay:-7s"></i><i style="left:29%;width:3px;height:3px;animation-duration:8s;animation-delay:-8s"></i><i style="left:66%;width:4px;height:4px;animation-duration:9s;animation-delay:-0s"></i><i style="left:3%;width:5px;height:5px;animation-duration:10s;animation-delay:-1s"></i><i style="left:40%;width:2px;height:2px;animation-duration:11s;animation-delay:-2s"></i><i style="left:77%;width:3px;height:3px;animation-duration:5s;animation-delay:-3s"></i><i style="left:14%;width:4px;height:4px;animation-duration:6s;animation-delay:-4s"></i><i style="left:51%;width:5px;height:5px;animation-duration:7s;animation-delay:-5s"></i><i style="left:88%;width:2px;height:2px;animation-duration:8s;animation-delay:-6s"></i><i style="left:25%;width:3px;height:3px;animation-duration:9s;animation-delay:-7s"></i><i style="left:62%;width:4px;height:4px;animation-duration:10s;animation-delay:-8s"></i><i style="left:99%;width:5px;height:5px;animation-duration:11s;animation-delay:-0s"></i></div><svg viewBox="0 0 160 110" class="pine left" aria-hidden="true"><path d="M0 8 L150 85" stroke="#8e7449" stroke-width="4"/><path d="M20 18 l-12 -24 M20 18 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M25 20 l-12 -24 M25 20 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M30 22 l-12 -24 M30 22 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M35 24 l-12 -24 M35 24 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M40 26 l-12 -24 M40 26 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M45 30 l-12 -24 M45 30 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M50 32 l-12 -24 M50 32 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M55 34 l-12 -24 M55 34 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M60 36 l-12 -24 M60 36 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M65 38 l-12 -24 M65 38 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M70 42 l-12 -24 M70 42 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M75 44 l-12 -24 M75 44 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M80 46 l-12 -24 M80 46 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M85 48 l-12 -24 M85 48 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M90 50 l-12 -24 M90 50 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M95 54 l-12 -24 M95 54 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M100 56 l-12 -24 M100 56 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M105 58 l-12 -24 M105 58 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M110 60 l-12 -24 M110 60 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M115 62 l-12 -24 M115 62 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M120 66 l-12 -24 M120 66 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M125 68 l-12 -24 M125 68 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M130 70 l-12 -24 M130 70 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M135 72 l-12 -24 M135 72 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M140 74 l-12 -24 M140 74 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="62" r="8" fill="#a82c3d"/><circle cx="95" cy="79" r="6" fill="#d8b56e"/></svg><svg viewBox="0 0 160 110" class="pine right" aria-hidden="true"><path d="M0 8 L150 85" stroke="#8e7449" stroke-width="4"/><path d="M20 18 l-12 -24 M20 18 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M25 20 l-12 -24 M25 20 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M30 22 l-12 -24 M30 22 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M35 24 l-12 -24 M35 24 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M40 26 l-12 -24 M40 26 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M45 30 l-12 -24 M45 30 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M50 32 l-12 -24 M50 32 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M55 34 l-12 -24 M55 34 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M60 36 l-12 -24 M60 36 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M65 38 l-12 -24 M65 38 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M70 42 l-12 -24 M70 42 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M75 44 l-12 -24 M75 44 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M80 46 l-12 -24 M80 46 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M85 48 l-12 -24 M85 48 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M90 50 l-12 -24 M90 50 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M95 54 l-12 -24 M95 54 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M100 56 l-12 -24 M100 56 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M105 58 l-12 -24 M105 58 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M110 60 l-12 -24 M110 60 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M115 62 l-12 -24 M115 62 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M120 66 l-12 -24 M120 66 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M125 68 l-12 -24 M125 68 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><path d="M130 70 l-12 -24 M130 70 l-22 12" stroke="#28563d" stroke-width="3" stroke-linecap="round"/><path d="M135 72 l-12 -24 M135 72 l-22 12" stroke="#38774d" stroke-width="3" stroke-linecap="round"/><path d="M140 74 l-12 -24 M140 74 l-22 12" stroke="#56845a" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="62" r="8" fill="#a82c3d"/><circle cx="95" cy="79" r="6" fill="#d8b56e"/></svg>
     <div class="ornament">✦ ❄ ✦</div>
@@ -120,30 +122,31 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
       </div>
     </section>
 
-    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <progress id="uploadProgress" hidden max="100" value="0"></progress><div class="status" id="status" role="status" aria-live="polite"></div>
 
     <section>
       <div class="section-head">
         <h2>🎄 Galería de recuerdos</h2>
         <button class="gold" id="refreshGallery" style="padding:10px 13px;font-size:13px">Actualizar</button>
       </div>
-      <div class="gallery" id="gallery">
+      <p id="count" aria-live="polite"></p><div class="gallery" id="gallery">
         <div class="empty">Cargando recuerdos...</div>
       </div>
       <p class="note">Al compartir un archivo, cualquier persona que tenga su enlace podrá verlo. Comparte únicamente contenido que estés de acuerdo en mostrar a los invitados.</p>
     </section>
   </main>
 
+  <section id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="Visor de recuerdos" hidden><button id="closeViewer" class="gold">Cerrar ✕</button><img id="viewerImage" alt=""><p id="viewerName"></p><nav><button id="prevPhoto" class="gold">← Anterior</button><button id="nextPhoto" class="gold">Siguiente →</button><a id="originalLink" target="_blank" rel="noopener">Abrir original</a><a id="downloadLink" target="_blank" rel="noopener">Descargar</a></nav></section>
   <footer>🎅 ¡Gracias por hacer esta Posada Perrona inolvidable! 🎁</footer>
 
   <script>
     const $ = id => document.getElementById(id);
-    const PAGE_VERSION = '20261207-01';
+    const PAGE_VERSION = '20261207-02';
     let checkingVersion = false;
     let uploading = false;
     let pickerUntil = 0;
     async function checkVersion() {
-      if (checkingVersion || uploading || selectedFiles.length || document.hidden || Date.now() < pickerUntil || $('loginButton').disabled || document.activeElement === $('password')) return;
+      if (!$('viewer').hidden || checkingVersion || uploading || selectedFiles.length || document.hidden || Date.now() < pickerUntil || $('loginButton').disabled || document.activeElement === $('password')) return;
       checkingVersion = true;
       try {
         const url = new URL('version.json', location.href);
@@ -152,9 +155,9 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
         if (!response.ok) return;
         const {version} = await response.json();
         if (typeof version !== 'string' || !/^\d{8}-\d{2}$/.test(version) || version <= PAGE_VERSION) return;
-        if (uploading || selectedFiles.length || document.hidden || Date.now() < pickerUntil || $('loginButton').disabled || document.activeElement === $('password')) return;
+        if (!$('viewer').hidden || uploading || selectedFiles.length || document.hidden || Date.now() < pickerUntil || $('loginButton').disabled || document.activeElement === $('password')) return;
         const next = new URL(location.href);
-        if (next.searchParams.get('v') === version) return;
+        if (next.searchParams.get('v') === version) { next.searchParams.set('_refresh', Date.now()); } 
         next.searchParams.set('v', version);
         location.replace(next.href);
       } catch(e) { /* Retry on the next check. */ }
@@ -166,7 +169,7 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
     function lockPage(message='') {
       token=''; try {sessionStorage.removeItem('posadaToken');} catch(e) {}
       $('privateMain').hidden=true; $('loginPanel').hidden=false;
-      $('gallery').textContent=''; selectedFiles=[]; $('previewArea').style.display='none';
+      $('viewer').hidden=true; $('count').textContent=''; galleryItems=[]; $('gallery').textContent=''; selectedFiles=[]; $('previewArea').style.display='none';
       $('loginStatus').textContent=message;
     }
     function unlockPage(){ $('privateMain').hidden=false; $('loginPanel').hidden=true; }
@@ -230,6 +233,19 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
       });
     }
 
+    async function compressPhoto(file) {
+      if (!/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type) || file.size < 600000) return file;
+      const url=URL.createObjectURL(file);
+      try {
+        const img=new Image();
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});
+        const scale=Math.min(1,1920/Math.max(img.naturalWidth,img.naturalHeight));
+        const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85));
+        return blob && blob.size<file.size ? new File([blob],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}) : file;
+      } catch(e){return file;} finally{URL.revokeObjectURL(url);}
+    }
     async function uploadOne(file) {
       const dataUrl = await readAsDataURL(file);
       const result = await request(API, {
@@ -247,21 +263,24 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
       button.disabled = true;
       $('cancelFiles').disabled = true;
       $('openCamera').disabled = $('chooseFiles').disabled = true;
+      $('logout').disabled=true; const progress=$('uploadProgress'); progress.hidden=false; progress.value=0; const total=selectedFiles.length; let completed=0;
       let success = 0;
       const errors = [];
       for (const file of selectedFiles) {
         try {
-          if (file.size > 18*1024*1024) throw new Error(file.name + ' supera 18 MB.');
-          await uploadOne(file);
+          const prepared=await compressPhoto(file);
+          if (prepared.size > 18*1024*1024) throw new Error(file.name + ' supera 18 MB.');
+          await uploadOne(prepared);
           success++;
           setStatus('Enviando archivos: ' + success + ' de ' + selectedFiles.length + '...');
         } catch (err) {
           errors.push(err.message);
-        }
+        } finally { completed++; progress.value=100*completed/total; }
+        if (!token) break;
       }
       selectedFiles = [];
       $('previewArea').style.display = 'none';
-      uploading = false;
+      uploading = false; $('logout').disabled=false; progress.hidden=true;
       button.disabled = false;
       $('cancelFiles').disabled = false;
       $('openCamera').disabled = $('chooseFiles').disabled = false;
@@ -270,6 +289,22 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
       loadGallery();
     };
 
+    let galleryItems=[], viewerIndex=0;
+    function showViewer(index){
+      if(!galleryItems.length)return;
+      viewerIndex=(index+galleryItems.length)%galleryItems.length;
+      const item=galleryItems[viewerIndex];
+      $('viewerImage').src=item.thumbnail.replace(/&sz=w900$/, '&sz=w1920');
+      $('viewerImage').alt=item.name;
+      $('viewerName').textContent=(viewerIndex+1)+' / '+galleryItems.length+' · '+item.name+(item.kind==='video'?' · Video: abrir original para reproducir':'');
+      $('originalLink').href=item.url;
+      $('downloadLink').href='https://drive.google.com/uc?export=download&id='+encodeURIComponent(item.id);
+      $('viewer').hidden=false; $('closeViewer').focus();
+    }
+    $('closeViewer').onclick=()=>{$('viewer').hidden=true;};
+    $('prevPhoto').onclick=()=>showViewer(viewerIndex-1);
+    $('nextPhoto').onclick=()=>showViewer(viewerIndex+1);
+    document.addEventListener('keydown',e=>{if($('viewer').hidden)return;if(e.key==='Escape')$('closeViewer').click();if(e.key==='ArrowLeft')showViewer(viewerIndex-1);if(e.key==='ArrowRight')showViewer(viewerIndex+1);});
     function loadGallery() {
       if (!token) return;
       const activeToken=token;
@@ -278,17 +313,16 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
           if(token !== activeToken) return;
           unlockPage();
           $('gallery').innerHTML = '';
+          galleryItems=Array.isArray(items)?items:[]; const videos=galleryItems.filter(i=>i.kind==='video').length; $('count').textContent=(galleryItems.length-videos)+' fotos · '+videos+' videos';
           if (!items || !items.length) {
             $('gallery').innerHTML = '<div class="empty">Todavía no hay fotos. ¡Sé el primero en compartir una! 🎄</div>';
             return;
           }
-          items.forEach(item => {
+          items.forEach((item,index) => {
             const tile = document.createElement('div');
             tile.className = 'tile';
-            const link = document.createElement('a');
-            link.href = item.url;
-            link.target = '_blank';
-            link.rel = 'noopener';
+            const link = document.createElement('button');
+            link.type='button'; link.onclick=()=>showViewer(index); link.setAttribute('aria-label','Ver '+item.name);
             if (item.kind === 'image') {
               const img = document.createElement('img');
               img.src = item.thumbnail;
