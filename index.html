@@ -116,9 +116,9 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
     <h1>Posada Perrona</h1>
     <p>¡Que comience la fiesta! Comparte las fotos y videos de esta noche para armar nuestro álbum.</p>
     <div class="eyebrow" style="margin-top:13px">2026</div>
-  <div id="sessionMenu" class="session-menu" hidden><button id="menuToggle" type="button" aria-label="Menú de sesión" aria-expanded="false" aria-controls="sessionDropdown"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div id="sessionDropdown" hidden><span class="session-label">Mi sesión</span><button id="logout" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M15 3h5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-5"/></svg> Cerrar sesión</button></div></div></header>
+  <div id="sessionMenu" class="session-menu" hidden><button id="menuToggle" type="button" aria-label="Menú de sesión" aria-expanded="false" aria-controls="sessionDropdown"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div id="sessionDropdown" hidden><span class="session-label" id="sessionLabel">Invitado</span><button id="logout" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M15 3h5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-5"/></svg> <span id="sessionAction">Entrar como admin</span></button></div></div></header>
 
-  <section id="loginPanel" class="login-card"><h2>🎄 Bienvenidos a la posada</h2><p>Introduce la contraseña de invitados.</p><form id="loginForm"><label for="password">Contraseña de acceso</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button id="togglePassword" type="button" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18" hidden/></svg></button></div><button id="loginButton" class="primary" type="submit">Entrar a la posada</button></form><p id="loginStatus" role="status" aria-live="polite"></p></section><main id="privateMain" hidden>
+  <section id="loginPanel" class="login-card" hidden><h2>Acceso de administrador</h2><p>Introduce la contraseña de administrador.</p><form id="loginForm"><label for="password">Contraseña de administrador</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button id="togglePassword" type="button" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18" hidden/></svg></button></div><button id="loginButton" class="primary" type="submit">Entrar como admin</button></form><button id="cancelAdmin" type="button">Cancelar</button><p id="loginStatus" role="status" aria-live="polite"></p></section><main id="privateMain">
     <section class="exclusive" id="exclusive"><h2>♛ Fotos exclusivas</h2><p>Los mejores momentos de la noche</p><div id="exEmpty">Próximamente, fotos del álbum oficial.</div><div class="slide" id="exSlide" hidden><img id="exImage" alt="Foto exclusiva" tabindex="0" role="button"><button id="exPrev" aria-label="Anterior">❮</button><button id="exNext" aria-label="Siguiente">❯</button></div><p id="exCount"></p><button class="gold" id="exPause" hidden>❚❚ Pausar</button><button class="secondary" id="exUpload" hidden>Subir fotos exclusivas</button><input id="exPicker" type="file" accept="image/*" multiple hidden></section><section class="intro">
       <h2>📸 ¡Sube tus mejores momentos!</h2>
       <p>Toma una foto o selecciona recuerdos de tu celular.</p>
@@ -160,7 +160,7 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
 
   <script>
     const $ = id => document.getElementById(id);
-    const PAGE_VERSION = '20261207-12';
+    const PAGE_VERSION = '20261207-13';
     let checkingVersion = false;
     let uploading = false;
     let pickerUntil = 0;
@@ -185,14 +185,12 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
     let selectedFiles = [], uploadExclusive=false, role='guest';
     let token = '';
     try { token = sessionStorage.getItem('posadaToken') || ''; } catch(e) {}
-    function lockPage(message='') {
-      setSessionMenu(false); $('sessionMenu').hidden=true;
-      closeViewer(); role='guest'; exclusiveItems=[]; renderExclusive(); $('exUpload').hidden=true; token=''; try {sessionStorage.removeItem('posadaToken');} catch(e) {}
-      $('privateMain').hidden=true; $('loginPanel').hidden=false;
-      stopVideo(); document.body.classList.remove('viewing'); clearSwipe(); $('viewer').hidden=true; $('count').textContent=''; galleryItems=[]; $('gallery').textContent=''; delete $('gallery').dataset.loaded; selectedFiles=[]; $('previewArea').style.display='none';
-      $('progressPanel').hidden=true; $('loginStatus').textContent=message;
-    }
-    function unlockPage(){ $('sessionMenu').hidden=false; $('privateMain').hidden=false; $('loginPanel').hidden=true; }
+    let connecting=false;
+    function updateRole(next){role=next==='admin'?'admin':'guest'; $('sessionLabel').textContent=role==='admin'?'Administrador':'Invitado'; $('sessionAction').textContent=role==='admin'?'Cerrar sesión de admin':'Entrar como admin'; $('exUpload').hidden=role!=='admin';}
+    function saveToken(value){token=value;try{if(value)sessionStorage.setItem('posadaToken',value);else sessionStorage.removeItem('posadaToken');}catch(e){}}
+    function lockPage(message=''){saveToken('');updateRole('guest');setStatus(message,true);if(!uploading)connectGuest();}
+    function unlockPage(){ $('sessionMenu').hidden=false; $('privateMain').hidden=false; }
+    async function connectGuest(){if(connecting||token)return;connecting=true;try{const result=await api('guest');saveToken(result.token);updateRole('guest');unlockPage();loadGallery();}catch(err){setStatus('No se pudo conectar: '+err.message,true);}finally{connecting=false;}}
     async function api(action, data={}) {
       return request(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token,...data})});
     }
@@ -207,7 +205,7 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
     $('togglePassword').onclick=()=>setPasswordVisible($('password').type==='password');
     $('loginForm').onsubmit=async e=>{
       e.preventDefault(); setPasswordVisible(false); $('loginButton').disabled=true; $('loginStatus').textContent='Verificando...';
-      try { const result=await api('login',{password:$('password').value}); token=result.token; if(!token) throw new Error('El servidor aún no tiene la versión segura.'); try {sessionStorage.setItem('posadaToken',token);}catch(e){} $('password').value=''; unlockPage(); loadGallery(); }
+      try { const result=await api('login',{password:$('password').value}); if(!result.token||result.role!=='admin')throw new Error('Acceso no autorizado.'); if(token)api('logout').catch(()=>{});saveToken(result.token);updateRole('admin');$('password').value='';$('loginPanel').hidden=true;unlockPage();loadGallery(); }
       catch(err){$('loginStatus').textContent=err.message;}
       finally{$('loginButton').disabled=false;}
     };
@@ -215,7 +213,8 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
     $('menuToggle').onclick=()=>setSessionMenu($('sessionDropdown').hidden);
     document.addEventListener('click',e=>{if(!$('sessionMenu').contains(e.target))setSessionMenu(false);});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sessionDropdown').hidden){setSessionMenu(false);$('menuToggle').focus();}});
-    $('logout').onclick=()=>{api('logout').catch(()=>{});lockPage('Sesión cerrada en este dispositivo.');};
+    $('cancelAdmin').onclick=()=>{if($('loginButton').disabled)return;$('loginPanel').hidden=true;$('password').value='';setPasswordVisible(false);};
+    $('logout').onclick=async()=>{if(uploading||connecting)return;setSessionMenu(false);if(role==='admin'){if(token)api('logout').catch(()=>{});saveToken('');updateRole('guest');selectedFiles=[];$('previewArea').style.display='none';await connectGuest();}else{$('loginPanel').hidden=false;$('loginStatus').textContent='';$('password').focus();}};
     const API = 'https://script.google.com/macros/s/AKfycbxdLlXuv0IL5Vm3zCMbnO8u73BOf9KukpoXKf8Obk74J6c2XcKCijWqni7QVwNDCu8X/exec';
     async function request(url, options) {
       const response = await fetch(url, {credentials:'omit', redirect:'follow', ...options});
@@ -301,6 +300,7 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
     }
     $('sendFiles').onclick = async () => {
       if (!selectedFiles.length || uploading) return;
+      if(!token){setStatus('Conectando con el servidor. Intenta de nuevo.',true);connectGuest();return;}
       uploading = true;
       const files = selectedFiles.slice(), total = files.length;
       const progress = $('uploadProgress'), panel = $('progressPanel'), label = $('progressLabel');
@@ -362,8 +362,8 @@ footer{background:#102d22;border-top:3px double #d8b56e;padding:28px 16px}.intro
     $('exPrev').onclick=()=>stepExclusive(-1);$('exNext').onclick=()=>stepExclusive(1);$('exPause').onclick=()=>{exPaused=!exPaused;renderExclusive();};$('exImage').onclick=()=>showViewer(exIndex,exclusiveItems);$('exImage').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showViewer(exIndex,exclusiveItems);}};let exStart=0,exEnd=0;$('exSlide').addEventListener('touchstart',e=>{exStart=e.touches[0].clientX;},{passive:true});$('exSlide').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-exStart;if(Math.abs(dx)>50){exEnd=Date.now();stepExclusive(dx<0?1:-1);}},{passive:true});$('exImage').addEventListener('click',e=>{if(Date.now()-exEnd<400){e.stopImmediatePropagation();} },true);
     $('exUpload').onclick=()=>{pickerUntil=Date.now()+120000;$('exPicker').click();};$('exPicker').onchange=e=>{if(e.target.files.length)showFiles(e.target.files,true);e.target.value='';};
     setInterval(()=>{if(!exPaused&&!document.hidden&&$('viewer').hidden&&!$('privateMain').hidden&&exclusiveItems.length>1)stepExclusive(1);},5000);
-    async function loadGallery(){if(!token||loading)return;loading=true;const activeToken=token;try{const result=await api('gallery');if(token!==activeToken)return;unlockPage();role=result.role==='admin'?'admin':'guest';$('exUpload').hidden=role!=='admin';const next=Array.isArray(result.exclusiveItems)?result.exclusiveItems:[];if(JSON.stringify(next)!==JSON.stringify(exclusiveItems)){const id=exclusiveItems[exIndex]?.id;exclusiveItems=next;exIndex=Math.max(0,next.findIndex(i=>i.id===id));renderExclusive();}const items=Array.isArray(result.items)?result.items:[];if(JSON.stringify(items)===JSON.stringify(galleryItems)&&$('gallery').dataset.loaded)return;galleryItems=items;$('gallery').dataset.loaded='1';$('gallery').replaceChildren();const videos=items.filter(i=>i.kind==='video').length;$('count').textContent=(items.length-videos)+' fotos · '+videos+' videos';if(!items.length){$('gallery').innerHTML='<div class="empty">Todavía no hay fotos. ¡Sé el primero en compartir una! 🎄</div>';return;}items.forEach((item,index)=>{const tile=document.createElement('div'),b=document.createElement('button'),im=document.createElement('img');tile.className='tile';b.type='button';b.onclick=()=>showViewer(index,items);b.setAttribute('aria-label','Ver '+item.name);im.src=item.thumbnail;im.alt=item.name;im.loading='lazy';im.decoding='async';b.append(im);if(item.kind==='video'){const tag=document.createElement('span');tag.className='video-tag';tag.textContent='▶';tag.setAttribute('aria-label','Video');b.append(tag);}tile.append(b);$('gallery').append(tile);});}catch(err){if(token===activeToken&&$('privateMain').hidden)lockPage(err.message);else if(token===activeToken)setStatus('No se pudo actualizar: '+err.message,true);}finally{loading=false;if(token&&token!==activeToken)loadGallery();}}
-    $('refreshGallery').onclick=loadGallery;if(token){$('loginStatus').textContent='Comprobando sesión...';loadGallery();}setInterval(()=>{if(token&&!document.hidden&&!uploading&&!selectedFiles.length&&$('viewer').hidden&&Date.now()>pickerUntil)loadGallery();},30000);
+    async function loadGallery(){if(!token||loading)return;loading=true;const activeToken=token;try{const result=await api('gallery');if(token!==activeToken)return;unlockPage();updateRole(result.role);const next=Array.isArray(result.exclusiveItems)?result.exclusiveItems:[];if(JSON.stringify(next)!==JSON.stringify(exclusiveItems)){const id=exclusiveItems[exIndex]?.id;exclusiveItems=next;exIndex=Math.max(0,next.findIndex(i=>i.id===id));renderExclusive();}const items=Array.isArray(result.items)?result.items:[];if(JSON.stringify(items)===JSON.stringify(galleryItems)&&$('gallery').dataset.loaded)return;galleryItems=items;$('gallery').dataset.loaded='1';$('gallery').replaceChildren();const videos=items.filter(i=>i.kind==='video').length;$('count').textContent=(items.length-videos)+' fotos · '+videos+' videos';if(!items.length){$('gallery').innerHTML='<div class="empty">Todavía no hay fotos. ¡Sé el primero en compartir una! 🎄</div>';return;}items.forEach((item,index)=>{const tile=document.createElement('div'),b=document.createElement('button'),im=document.createElement('img');tile.className='tile';b.type='button';b.onclick=()=>showViewer(index,items);b.setAttribute('aria-label','Ver '+item.name);im.src=item.thumbnail;im.alt=item.name;im.loading='lazy';im.decoding='async';b.append(im);if(item.kind==='video'){const tag=document.createElement('span');tag.className='video-tag';tag.textContent='▶';tag.setAttribute('aria-label','Video');b.append(tag);}tile.append(b);$('gallery').append(tile);});}catch(err){if(token===activeToken&&$('privateMain').hidden)lockPage(err.message);else if(token===activeToken)setStatus('No se pudo actualizar: '+err.message,true);}finally{loading=false;if(token&&token!==activeToken)loadGallery();}}
+    $('refreshGallery').onclick=()=>token?loadGallery():connectGuest();unlockPage();if(token)loadGallery();else connectGuest();setInterval(()=>{if(!document.hidden&&!uploading&&!selectedFiles.length&&$('viewer').hidden&&Date.now()>pickerUntil){if(token)loadGallery();else connectGuest();}},30000);
     setInterval(checkVersion, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
     window.addEventListener('pageshow', checkVersion);
