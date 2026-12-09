@@ -194,7 +194,7 @@ body { overflow-x: clip; }
 
   <script>
     const $ = id => document.getElementById(id);
-    const PAGE_VERSION = '20261208-36';
+    const PAGE_VERSION = '20261208-37';
     let checkingVersion = false;
     let uploading = false;
     let pickerUntil = 0;
@@ -258,7 +258,7 @@ body { overflow-x: clip; }
       const response = await fetch(url, {credentials:'omit', redirect:'follow', ...options});
       if (!response.ok) throw new Error('Error HTTP ' + response.status);
       const result = await response.json();
-      if (!result.success) { if(result.code==='SITE_CLOSED'){applySite(false);throw new Error(result.error);}  if (/Sesión inválida o vencida/.test(result.error || '')) lockPage('Tu sesión venció. Ingresa de nuevo.'); throw new Error(result.error || 'Error del servidor'); }
+      if (!result.success) { if(result.code==='SITE_CLOSED'){applySite(false);throw new Error(result.error);}  if (/Sesión inválida o vencida/.test(result.error || '')) lockPage('Tu sesión venció. Ingresa de nuevo.'); const err=new Error(result.error || 'Error del servidor');err.code=result.code;throw err; }
       return result;
     }
 
@@ -317,12 +317,17 @@ body { overflow-x: clip; }
     // would trigger a preflight that Apps Script may not support.
     async function uploadOne(file) {
       const dataUrl = await readAsDataURL(file);
-      const result = await request(API, {
-        method:'POST',
-        headers:{'Content-Type':'text/plain;charset=UTF-8'},
-        body:JSON.stringify({action:uploadExclusive?'uploadExclusive':'upload', token, name:file.name, mimeType:file.type, dataUrl})
-      });
-      return result.file;
+      const body=JSON.stringify({action:uploadExclusive?'uploadExclusive':'upload', token, name:file.name, mimeType:file.type, dataUrl});
+      for(let attempt=0;;attempt++){
+        try{
+          const result=await request(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body});
+          return result.file;
+        }catch(err){
+          if(err.code!=='BUSY_BEFORE_WRITE'||attempt>=4)throw err;
+          $('progressLabel').textContent='Servidor ocupado. Esperando turno ('+(attempt+1)+'/4)…';
+          await new Promise(resolve=>setTimeout(resolve,1500*Math.pow(2,attempt)+Math.random()*2000));
+        }
+      }
     }
     $('sendFiles').onclick = async () => {
       if (!selectedFiles.length || uploading) return;
@@ -357,7 +362,7 @@ body { overflow-x: clip; }
         progress.value=100*success/total;
         if(errors.length) setStatus(success+' enviado(s). '+errors.join(' '),true);
         else setStatus('¡Listo! '+success+' archivo(s) se guardaron en el álbum. 🎉');
-        loadGallery();
+        loadGallery();setTimeout(()=>{if(token&&!uploading&&!document.hidden)loadGallery();},9000);
       }
     };
 
@@ -448,8 +453,8 @@ async function adminMemG(){const el=$('memoryAdminG');if(role!=='admin')return;e
 async function memoryRunG(action,data){try{await api(action,data);await adminMemG();renderExtraG();}catch(e){alert(e.message);}}
 $('memoryCreateG').onclick=()=>{const year=prompt('Año de la posada anterior (ej. 2025)');if(year)memoryRunG('memoryCreate',{year});};$('memoryReloadG').onclick=adminMemG;
 
-$('refreshGallery').onclick=()=>{if(token){loadGallery();if(tabG!==0)renderExtraG();}else connectGuest();};unlockPage();if(token)loadGallery();else connectGuest();setInterval(()=>{if(!document.hidden&&!uploading&&!selectedFiles.length&&$('viewer').hidden&&Date.now()>pickerUntil){if(token)loadGallery();else connectGuest();}},30000);
-    setInterval(checkSite, 15000);checkSite();
+$('refreshGallery').onclick=()=>{if(token){loadGallery();if(tabG!==0)renderExtraG();}else connectGuest();};unlockPage();if(token)loadGallery();else connectGuest();setInterval(()=>{if(!document.hidden&&!uploading&&!selectedFiles.length&&$('viewer').hidden&&Date.now()>pickerUntil){if(token)loadGallery();else connectGuest();}},30000+Math.floor(Math.random()*15000));
+    setInterval(()=>{if(!document.hidden&&!uploading)checkSite();}, 15000+Math.floor(Math.random()*5000));checkSite();
     setInterval(checkVersion, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) {checkVersion();checkSite();} });
     window.addEventListener('pageshow', checkVersion);
