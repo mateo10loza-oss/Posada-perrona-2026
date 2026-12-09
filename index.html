@@ -194,7 +194,7 @@ body { overflow-x: clip; }
 
   <script>
     const $ = id => document.getElementById(id);
-    const PAGE_VERSION = '20261208-37';
+    const PAGE_VERSION = '20261208-38';
     let checkingVersion = false;
     let uploading = false;
     let pickerUntil = 0;
@@ -230,7 +230,10 @@ body { overflow-x: clip; }
     function unlockPage(){ $('sessionMenu').hidden=false; $('privateMain').hidden=role!=='admin'&&siteEnabled!==true; $('closedPanel').hidden=role==='admin'||siteEnabled!==false; const b=$('siteToggle');b.hidden=role!=='admin';b.textContent=siteEnabled===null?'Consultando estado…':siteEnabled?'● Habilitada · Cerrar':'● Cerrada · Habilitar';b.setAttribute('aria-pressed',String(siteEnabled===true)); }
     async function connectGuest(){if(connecting||token)return;connecting=true;try{const result=await api('guest');saveToken(result.token);updateRole('guest');applySite(result.enabled===true);if(siteEnabled)loadGallery();}catch(err){setStatus('No se pudo conectar: '+err.message,true);}finally{connecting=false;}}
     async function api(action, data={}) {
-      return request(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token,...data})});
+      for(let attempt=0;;attempt++){
+        try{return await request(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token,...data})});}
+        catch(err){if(!['guest','gallery'].includes(action)||err.code!=='BUSY_BEFORE_WRITE'||attempt>=4)throw err;await new Promise(r=>setTimeout(r,1000*2**attempt+Math.random()*1500));}
+      }
     }
     function setPasswordVisible(visible) {
       $('password').type=visible?'text':'password';
@@ -323,9 +326,9 @@ body { overflow-x: clip; }
           const result=await request(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body});
           return result.file;
         }catch(err){
-          if(err.code!=='BUSY_BEFORE_WRITE'||attempt>=4)throw err;
-          $('progressLabel').textContent='Servidor ocupado. Esperando turno ('+(attempt+1)+'/4)…';
-          await new Promise(resolve=>setTimeout(resolve,1500*Math.pow(2,attempt)+Math.random()*2000));
+          if(err.code!=='BUSY_BEFORE_WRITE'||attempt>=7)throw err;
+          $('progressLabel').textContent='Servidor ocupado. Esperando turno ('+(attempt+1)+'/7)…';
+          await new Promise(resolve=>setTimeout(resolve,Math.min(10000,1500*Math.pow(2,attempt))+Math.random()*3000));
         }
       }
     }
